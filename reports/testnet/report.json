@@ -1,0 +1,124 @@
+{
+  "tool": {
+    "name": "monad-mrc13-conformance",
+    "version": "0.1.0"
+  },
+  "target": {
+    "registry": "0x3f084CAF88F8894f6c83cf40b9cA7e792D9F221B",
+    "network": "monad-testnet",
+    "chainId": "10143",
+    "validatorId": 267,
+    "mode": "full"
+  },
+  "startedAt": "2026-06-25T10:59:01.821Z",
+  "durationMs": 4958,
+  "summary": {
+    "total": 8,
+    "conforms": 8,
+    "violates": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "id": "read.getMetadata.shape",
+      "title": "getMetadata returns the six-field metadata struct",
+      "phase": "read",
+      "spec": "MRC-13 Metadata struct: name, website, description, logo, socials, additionalInfo (all strings).",
+      "durationMs": 3,
+      "verdict": "conforms",
+      "detail": "Struct carries all six string fields (validator 267).",
+      "evidence": {
+        "id": 267
+      }
+    },
+    {
+      "id": "read.getName.consistency",
+      "title": "getName equals the name field of getMetadata",
+      "phase": "read",
+      "spec": "Convenience getter getName must match getMetadata().name.",
+      "durationMs": 6,
+      "verdict": "conforms",
+      "detail": "getName matches getMetadata().name (validator 267).",
+      "evidence": {
+        "id": 267,
+        "name": "shadowoftime"
+      }
+    },
+    {
+      "id": "read.hasMetadata.consistency",
+      "title": "hasMetadata agrees with whether a record exists",
+      "phase": "read",
+      "spec": "hasMetadata returns true once a record has been written for the validator.",
+      "durationMs": 6,
+      "verdict": "conforms",
+      "detail": "hasMetadata=true is consistent with the record (validator 267).",
+      "evidence": {
+        "id": 267,
+        "has": true
+      }
+    },
+    {
+      "id": "sim.unauthorized.rejected",
+      "title": "setMetadata from a non-authority caller reverts",
+      "phase": "simulate",
+      "spec": "Only the validator's staking authority (or an authorized delegate) may write.",
+      "durationMs": 1076,
+      "verdict": "conforms",
+      "detail": "A non-authority setMetadata for validator 267 reverts.",
+      "evidence": {
+        "id": 267,
+        "caller": "0x00000000000000000000000000000000DeaDBeef"
+      }
+    },
+    {
+      "id": "sim.unknownValidator.rejected",
+      "title": "setMetadata for a validator with no staking authority reverts",
+      "phase": "simulate",
+      "spec": "Writing for a validator the staking precompile does not know must be rejected.",
+      "durationMs": 1076,
+      "verdict": "conforms",
+      "detail": "setMetadata for unknown validator 4000000000 reverts.",
+      "evidence": {
+        "ghost": 4000000000
+      }
+    },
+    {
+      "id": "write.setMetadata.persistsAndEmits",
+      "title": "setMetadata by the authority persists and emits MetadataUpdated",
+      "phase": "write",
+      "spec": "setMetadata stores the record and emits MetadataUpdated(validatorId, writer, field).",
+      "durationMs": 647,
+      "verdict": "conforms",
+      "detail": "Record persisted and MetadataUpdated emitted (validator 267, field \"*\").",
+      "evidence": {
+        "hash": "0xf0a81a003c563e789fbd7a2749981309715a8d0f50adf53b49db564e2f8f5276"
+      }
+    },
+    {
+      "id": "write.updateMetadataField.single",
+      "title": "updateMetadataField changes one field and leaves the rest",
+      "phase": "write",
+      "spec": "updateMetadataField updates only the named field.",
+      "durationMs": 635,
+      "verdict": "conforms",
+      "detail": "Only \"website\" changed; the other five fields were left intact (validator 267)."
+    },
+    {
+      "id": "read.event.decodable",
+      "title": "MetadataUpdated events are emitted and decodable",
+      "phase": "read",
+      "spec": "Writes emit MetadataUpdated(uint64 indexed validatorId, address indexed writer, string field).",
+      "durationMs": 7,
+      "verdict": "conforms",
+      "detail": "1 recent MetadataUpdated event(s) decode to the standard shape.",
+      "evidence": {
+        "count": 1,
+        "last": {
+          "validatorId": 267,
+          "writer": "0x92936497B6ad2BA84b3f7Af22C9afF15f00b13B5",
+          "field": "*"
+        }
+      }
+    }
+  ]
+}

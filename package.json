@@ -1,0 +1,28 @@
+{
+  "name": "monad-mrc13-conformance",
+  "version": "0.1.0",
+  "description": "Conformance harness for MRC-13 (Validator Metadata Registry) deployments on Monad. Runs the standard behavioral checks against any live registry and reports a pass/fail checklist.",
+  "type": "module",
+  "bin": {
+    "mrc13-conformance": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx src/cli.ts"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
